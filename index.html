@@ -2166,6 +2166,24 @@ html.vh .vd-hero.vh-in .vd-kid{animation:kidIn .95s cubic-bezier(.34,1.45,.64,1)
  .fs-step{justify-content:center;padding-top:calc(var(--hh,72px) + 16px + var(--fsh) + 28px);padding-bottom:40px;padding-right:max(68px,env(safe-area-inset-right,0px))}
  .fs-dots-in{padding-top:calc(var(--hh,72px) + 16px + var(--fsh));align-content:center}
 }
+/* ===== phones: undo desktop column widths that made text columns very narrow and pages very tall ===== */
+@media (max-width:820px){
+ .st-sec,.st-sec.st-r{max-width:none!important;justify-self:stretch;padding-right:32px}
+}
+@media (max-width:600px){
+ .st-sec{line-height:1.75}
+ .st-sec h2{font-size:clamp(24px,6.6vw,28px)}
+ /* experience hero menu: 2 x 2 compact buttons instead of a tall single column */
+ .vd-left{max-width:none!important}
+ .vd-left .vd-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px!important}
+ .vd-left .vd-tab{min-height:48px;padding:7px 10px!important;border-radius:14px!important;grid-template-columns:24px minmax(0,1fr)!important;column-gap:8px!important;font-size:13.5px!important;line-height:1.3;white-space:normal;word-break:keep-all}
+ .vd-left .vd-tab-n{width:24px!important;height:24px!important;font-size:10.5px!important}
+ .vd-hero .vd-hgrid{row-gap:22px!important}
+ .vd .vd-backrow{margin-bottom:20px}
+ /* no full-screen spacer sections on phones */
+ #page-about>section.ab-intro{min-height:0!important;padding-block:72px 64px!important}
+ .vd .vd-lead{min-height:0!important;padding-bottom:56px!important}
+}
 /* Game detail dialog */
 dialog.gdlg{width:min(980px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
 .gd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
