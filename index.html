@@ -2157,6 +2157,13 @@ html.vh .vd-hero.vh-in .vd-kid{animation:kidIn .95s cubic-bezier(.34,1.45,.64,1)
 .cm-ok{background:#1f4fe0;color:#fff}
 .cm-ok.danger{background:#d93636}
 .cm-ok[disabled]{opacity:.6;cursor:wait}
+/* story on phones: show each scene image whole (16:9 band under the header), text underneath on the dark ground */
+@media (max-width:760px){
+ .fs-bg img,.fs-bg img.story-3{top:var(--hh,72px);bottom:auto;left:0;right:0;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;object-position:50% 50%}
+ .fs-bg .fs-shade,.fs-bg:has(img.light.on) .fs-shade{background:linear-gradient(180deg,rgba(11,31,69,0) 0,rgba(11,31,69,0) calc(var(--hh,72px) + 56.25vw - 6px),#0b1f45 calc(var(--hh,72px) + 56.25vw + 1px),#0b1f45 100%)}
+ .fs-step{justify-content:center;padding-top:calc(var(--hh,72px) + 56.25vw + 28px);padding-bottom:40px;padding-right:max(68px,env(safe-area-inset-right,0px))}
+ .fs-dots-in{padding-top:calc(var(--hh,72px) + 56.25vw);align-content:center}
+}
 /* Game detail dialog */
 dialog.gdlg{width:min(980px,calc(100% - 24px));max-height:calc(100% - 24px);overflow:auto}
 .gd{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0}
